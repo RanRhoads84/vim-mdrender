@@ -14,21 +14,21 @@ Toggling the plugin off restores the original display exactly.
 
 ## Rendered elements
 
-| Element | Input | Display |
-|:--------|:------|:--------|
-| Headings H1–H6 | `# ` through `######` | Distinct highlight per level |
-| Bold | `**text**` / `__text__` | Markers hidden, text bold |
-| Italic | `*text*` / `_text_` | Markers hidden, text italic |
-| Bold-italic | `***text***` | Markers hidden, bold + italic |
-| Strikethrough | `~~text~~` | Markers hidden, text struck |
-| Inline code | `` `code` `` | Markers hidden, string highlight |
-| Links | `[label](url)` | URL hidden, label underlined |
-| Blockquotes | `> ` | Leading `> ` replaced with `┃` |
-| Horizontal rules | `---` / `***` / `___` | Full-width `─────` line |
-| Fenced code blocks | 3x backticks / `~~~` | Fence lines hidden, body highlighted |
-| Unordered lists | `-` / `*` / `+` | Bullet replaced with `•` / `◦` / `▪` by depth |
-| Task lists | `- [x]` / `- [ ]` | `☑` / `☐` |
-| Tables | GFM table syntax | Header and separator rows highlighted |
+| Element            | Input                   | Display                                       |
+| :----------------- | :---------------------- | :-------------------------------------------- |
+| Headings H1–H6     | `# ` through `######`   | Distinct highlight per level                  |
+| Bold               | `**text**` / `__text__` | Markers hidden, text bold                     |
+| Italic             | `*text*` / `_text_`     | Markers hidden, text italic                   |
+| Bold-italic        | `***text***`            | Markers hidden, bold + italic                 |
+| Strikethrough      | `~~text~~`              | Markers hidden, text struck                   |
+| Inline code        | `` `code` ``            | Markers hidden, string highlight              |
+| Links              | `[label](url)`          | URL hidden, label underlined                  |
+| Blockquotes        | `> `                    | Leading `> ` replaced with `┃`                |
+| Horizontal rules   | `---` / `***` / `___`   | Full-width `─────` line                       |
+| Fenced code blocks | 3x backticks / `~~~`    | Fence lines hidden, body highlighted          |
+| Unordered lists    | `-` / `*` / `+`         | Bullet replaced with `•` / `◦` / `▪` by depth |
+| Task lists         | `- [x]` / `- [ ]`       | `☑` / `☐`                                     |
+| Tables             | GFM table syntax        | Header and separator rows highlighted         |
 
 ## Requirements
 
@@ -68,11 +68,11 @@ The cursor line always shows raw Markdown source so you can see what you are edi
 
 ### Commands
 
-| Command | Effect |
-|:--------|:-------|
-| `:MdRenderEnable` | Enable rendering in the current buffer |
+| Command            | Effect                                   |
+| :----------------- | :--------------------------------------- |
+| `:MdRenderEnable`  | Enable rendering in the current buffer   |
 | `:MdRenderDisable` | Disable and restore the original display |
-| `:MdRenderToggle` | Toggle between enabled and disabled |
+| `:MdRenderToggle`  | Toggle between enabled and disabled      |
 
 ## Configuration
 
@@ -93,6 +93,7 @@ let g:mdrender_bullet_chars = ['•', '◦', '▪']
 let g:mdrender_debounce_ms = 150
 
 " Skip files larger than this many bytes (default: 200 KiB)
+" 1024 KiB = 1 MiB"
 let g:mdrender_max_file_size = 204800
 
 " Keep cursor line concealed (default: cursor line reveals raw source)
@@ -108,27 +109,27 @@ Override them after your colorscheme loads:
 autocmd ColorScheme * hi MdH1 guifg=#ff6688 gui=bold
 ```
 
-| Group | Default link | Element |
-|:------|:-------------|:--------|
-| `MdH1` | `Title` | Heading 1 |
-| `MdH2` | `Statement` | Heading 2 |
-| `MdH3` | `Type` | Heading 3 |
-| `MdH4` | `Special` | Heading 4 |
-| `MdH5` | `Identifier` | Heading 5 |
-| `MdH6` | `Comment` | Heading 6 |
-| `MdBold` | *(bold only)* | `**bold**` |
-| `MdItalic` | *(italic only)* | `*italic*` |
-| `MdBoldItalic` | *(bold + italic)* | `***bold italic***` |
-| `MdStrike` | *(strikethrough)* | `~~strike~~` |
-| `MdCodeInline` | `String` | `` `code` `` |
-| `MdCodeBlock` | `CursorLine` | Fenced code block background |
-| `MdLink` | `Underlined` | `[label](url)` |
-| `MdTaskTodo` | `Todo` | `- [ ]` |
-| `MdTaskDone` | `Comment` | `- [x]` |
-| `MdHRule` | `NonText` | `---` horizontal rule |
-| `MdListBullet` | `Special` | Bullet characters |
-| `MdTableHeader` | `Statement` | Table header row |
-| `MdTableBorder` | `NonText` | Table separator row |
+| Group           | Default link      | Element                      |
+| :-------------- | :---------------- | :--------------------------- |
+| `MdH1`          | `Title`           | Heading 1                    |
+| `MdH2`          | `Statement`       | Heading 2                    |
+| `MdH3`          | `Type`            | Heading 3                    |
+| `MdH4`          | `Special`         | Heading 4                    |
+| `MdH5`          | `Identifier`      | Heading 5                    |
+| `MdH6`          | `Comment`         | Heading 6                    |
+| `MdBold`        | _(bold only)_     | `**bold**`                   |
+| `MdItalic`      | _(italic only)_   | `*italic*`                   |
+| `MdBoldItalic`  | _(bold + italic)_ | `***bold italic***`          |
+| `MdStrike`      | _(strikethrough)_ | `~~strike~~`                 |
+| `MdCodeInline`  | `String`          | `` `code` ``                 |
+| `MdCodeBlock`   | `CursorLine`      | Fenced code block background |
+| `MdLink`        | `Underlined`      | `[label](url)`               |
+| `MdTaskTodo`    | `Todo`            | `- [ ]`                      |
+| `MdTaskDone`    | `Comment`         | `- [x]`                      |
+| `MdHRule`       | `NonText`         | `---` horizontal rule        |
+| `MdListBullet`  | `Special`         | Bullet characters            |
+| `MdTableHeader` | `Statement`       | Table header row             |
+| `MdTableBorder` | `NonText`         | Table separator row          |
 
 ## Documentation
 
